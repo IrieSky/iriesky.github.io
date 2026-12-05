@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="CoreDrill — interactive CompTIA A+ practice exams for Core 1 (220-1101) and Core 2 (220-1102)."
+    />
+    <title>CoreDrill — CompTIA A+ Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233ecf8e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='14' font-family='sans-serif' font-weight='700' fill='%23052316'%3EA+%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Landing -->
+      <section id="screen-landing" class="screen landing active" aria-label="Home">
+        <header class="topbar">
+          <div class="brand-mark">
+            <span class="glyph" aria-hidden="true">A+</span>
+            CoreDrill
+          </div>
+          <div class="topbar-meta">220-1101 · 220-1102</div>
+        </header>
+
+        <div class="hero">
+          <div class="hero-copy">
+            <h1>
+              <span>CoreDrill</span>
+            </h1>
+            <p class="lede">
+              Timed CompTIA A+ practice with domain scoring, flagged reviews, and
+              explanations — Core 1 hardware/networking and Core 2 OS/security.
+            </p>
+            <div class="cta-row">
+              <button type="button" class="btn btn-primary" id="btn-start">
+                Start practice exam
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-scroll-setup">
+                Configure first
+              </button>
+            </div>
+          </div>
+
+          <aside class="setup-panel" id="setup-panel" aria-label="Exam setup">
+            <h2>Exam setup</h2>
+            <div class="setup-grid">
+              <div class="field full">
+                <label id="core-label">Exam core</label>
+                <div class="segmented" role="group" aria-labelledby="core-label">
+                  <button type="button" data-core="both" aria-pressed="true">Mixed</button>
+                  <button type="button" data-core="1" aria-pressed="false">Core 1</button>
+                  <button type="button" data-core="2" aria-pressed="false">Core 2</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="length-select">Length</label>
+                <div class="select-wrap">
+                  <select id="length-select">
+                    <option value="10">Quick — 10 questions</option>
+                    <option value="25" selected>Practice — 25 questions</option>
+                    <option value="40">Long — 40 questions</option>
+                    <option value="all">Full bank</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="mode-select">Mode</label>
+                <div class="select-wrap">
+                  <select id="mode-select">
+                    <option value="exam" selected>Exam — score at end</option>
+                    <option value="study">Study — reveal after each</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field full">
+                <div class="toggle-row">
+                  <span>Timed exam</span>
+                  <button
+                    type="button"
+                    class="switch"
+                    id="timer-toggle"
+                    role="switch"
+                    aria-checked="true"
+                    aria-label="Timed exam"
+                  >
+                    <i aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field full">
+                <button type="button" class="btn btn-primary" id="btn-launch" style="width: 100%">
+                  Launch exam
+                </button>
+              </div>
+            </div>
+            <p class="bank-note" id="bank-count">Loading question bank…</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Exam -->
+      <section id="screen-exam" class="screen exam-shell" aria-label="Exam" hidden>
+        <header class="exam-header">
+          <div class="brand-mark">
+            <span class="glyph" aria-hidden="true">A+</span>
+            CoreDrill
+          </div>
+          <div class="exam-stats">
+            <span class="stat-pill" id="stat-progress">Q 1 / 25</span>
+            <span class="stat-pill timer" id="stat-timer" hidden>90:00</span>
+            <span class="stat-pill" id="stat-answered">0 answered</span>
+          </div>
+        </header>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="exam-main">
+          <article class="question-card" aria-live="polite">
+            <div class="q-meta">
+              <span class="chip core" id="q-core">Core 1</span>
+              <span class="chip" id="q-domain">Networking</span>
+              <span class="chip" id="q-number">Question 1</span>
+            </div>
+            <h2 class="question-text" id="q-text">Question loads here</h2>
+            <div class="choices" id="choices" role="radiogroup" aria-label="Answer choices"></div>
+            <div class="feedback" id="feedback">
+              <div class="verdict" id="feedback-verdict"></div>
+              <p id="feedback-body"></p>
+            </div>
+            <div class="exam-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-prev">Previous</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-flag">Flag for review</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-next">Next</button>
+            </div>
+          </article>
+
+          <aside class="nav-rail" aria-label="Question navigator">
+            <h3>Navigator</h3>
+            <div class="q-grid" id="q-grid"></div>
+            <div class="legend">
+              <span><i class="ans"></i> Answered</span>
+              <span><i class="flg"></i> Flagged</span>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="exam-footer">
+          <button type="button" class="btn btn-danger btn-sm" id="btn-quit">Quit</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-submit">Submit exam</button>
+        </footer>
+      </section>
+
+      <!-- Results -->
+      <section id="screen-results" class="screen results" aria-label="Results" hidden>
+        <div class="score-hero">
+          <div class="eyebrow">Exam complete</div>
+          <div class="score-ring" id="score-ring" style="--p: 0">
+            <div>
+              <strong id="score-pct">0%</strong>
+              <span id="score-frac">0 / 0</span>
+            </div>
+          </div>
+          <h2 id="score-title">Nice work</h2>
+          <p id="score-summary">Your domain breakdown is below.</p>
+          <div class="cta-row" style="justify-content: center">
+            <button type="button" class="btn btn-primary" id="btn-retry">Retake</button>
+            <button type="button" class="btn btn-ghost" id="btn-home">Back to home</button>
+          </div>
+        </div>
+
+        <h2 style="font-family: var(--font-display); letter-spacing: -0.02em; margin: 0 0 0.5rem">
+          Domain breakdown
+        </h2>
+        <table class="domain-table" id="domain-table">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Score</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <h2 style="font-family: var(--font-display); letter-spacing: -0.02em; margin: 1.5rem 0 0.25rem">
+          Review
+        </h2>
+        <div class="filters" id="review-filters" role="group" aria-label="Filter review">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="missed" aria-pressed="false">Missed</button>
+          <button type="button" data-filter="flagged" aria-pressed="false">Flagged</button>
+        </div>
+        <div class="review-list" id="review-list"></div>
+
+        <p class="disclaimer">
+          CoreDrill is an independent study aid and is not affiliated with, endorsed by, or sponsored
+          by CompTIA. Questions are original practice items aligned to typical A+ objective areas —
+          not actual exam content.
+        </p>
+      </section>
+    </div>
+
+    <script src="data/questions.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
