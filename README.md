@@ -1,26 +1,28 @@
-# CoreDrill — CompTIA A+ Practice
+# CoreDrill — CompTIA A+ V15 Practice
 
-Interactive practice exams for CompTIA A+ **Core 1 (220-1101)** and **Core 2 (220-1102)**.
+Interactive practice exams aligned to **CompTIA A+ V15**:
+
+- **Core 1:** 220-1201
+- **Core 2:** 220-1202
 
 ## Features
 
 - Mixed, Core 1, or Core 2 exams
-- Quick / practice / long / full-bank lengths
-- Exam mode (score at end) or study mode (instant explanations)
-- Optional timer paced like a real sitting
-- Flag questions, navigator grid, domain score breakdown, full review
-- Keyboard: `A`–`D` or `1`–`4` to answer, `←`/`→` to navigate, `F` to flag
+- Lengths: 10 / 25 / 45 / **90 (exam sim)** / full bank
+- Exam mode or study mode with explanations
+- Timer paced like the real sitting (≈ 90 minutes / 90 questions)
+- Flag questions, navigator, domain breakdown, review filters
+
+## Sources
+
+Question topics follow CompTIA’s **public exam objectives** PDFs for 220-1201 and 220-1202. All items are **original**. This is not affiliated with CompTIA and is **not** a brain dump of live exam content.
 
 ## Run locally
-
-Open `index.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit `http://127.0.0.1:8000`.
+## Live
 
-## Disclaimer
-
-CoreDrill is an independent study aid and is **not** affiliated with CompTIA. Questions are original practice items, not actual exam content.
+https://iriesky.github.io/

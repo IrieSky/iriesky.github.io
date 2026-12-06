@@ -1,8 +1,10 @@
 (() => {
   "use strict";
 
-  const PASS_MARK = 80; // practice threshold (not official CompTIA scale)
-  const SECONDS_PER_QUESTION = 72; // ~90 q / ~90 min style pacing
+  // Practice readiness target (not CompTIA's scaled 675/700 on 100–900).
+  const PASS_MARK = 80;
+  // Official V15 sitting: max 90 questions / 90 minutes ≈ 60s each.
+  const SECONDS_PER_QUESTION = 60;
 
   const state = {
     core: "both",
@@ -319,8 +321,8 @@
         ? "Strong pass range"
         : "Keep drilling";
     els.scoreSummary.textContent = fromTimer
-      ? `The timer ended with ${result.correct} of ${result.total} correct (${result.pct}%). Practice target: ${PASS_MARK}%+.`
-      : `You scored ${result.correct} of ${result.total} (${result.pct}%). Practice target: ${PASS_MARK}%+. This is not an official CompTIA scale.`;
+      ? `Time ended at ${result.correct}/${result.total} (${result.pct}%). Practice target ${PASS_MARK}%+. Real A+ uses scaled scores (1201: 675, 1202: 700).`
+      : `You scored ${result.correct} of ${result.total} (${result.pct}%). Practice target ${PASS_MARK}%+. Real A+ uses scaled scores (Core 1: 675, Core 2: 700 on 100–900)—not raw percent.`;
 
     els.domainTable.innerHTML = "";
     Object.entries(result.byDomain)
