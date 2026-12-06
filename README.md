@@ -15,7 +15,7 @@ Interactive practice exams aligned to **CompTIA A+ V15**:
 
 ## Sources
 
-Question topics follow CompTIA’s **public exam objectives** PDFs for 220-1201 and 220-1202. All items are **original**. This is not affiliated with CompTIA and is **not** a brain dump of live exam content.
+Question topics follow CompTIA’s **public exam objectives** for 220-1201 / 220-1202 (and the same topic map used by common free quiz sites’ category lists). All items are **original** — nothing is copied or reworded from ExamCompass or other third-party quizzes. Not affiliated with CompTIA; not a brain dump.
 
 ## Run locally
 
